@@ -2,6 +2,7 @@ package system
 
 import (
 	"github.com/shirou/gopsutil/v4/cpu"
+	"github.com/shirou/gopsutil/v4/disk"
 	"github.com/shirou/gopsutil/v4/mem"
 )
 
@@ -31,4 +32,13 @@ func (g *GopsutilMetrics) MemoryUsage() (float64, float64, error) {
 	}
 
 	return v.UsedPercent, float64(v.Total), nil
+}
+
+func (g *GopsutilMetrics) DiskUsage() (float64, uint64, uint64, error) {
+	v, err := disk.Usage("/")
+	if err != nil {
+		return 0, 0, 0, err
+	}
+
+	return v.UsedPercent, v.Total, v.Free, nil
 }
