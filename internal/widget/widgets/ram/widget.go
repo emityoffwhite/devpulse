@@ -2,7 +2,6 @@ package ram
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
 	"github.com/emityoffwhite/devpulse/internal/ui"
@@ -44,9 +43,9 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	text := fmt.Sprintf("RAM: %.1f%%", w.state.UsedPercent)
+	bar := ui.ProgressBar(w.state.UsedPercent)
 
-	return ui.ColorizePercent(w.state.UsedPercent, text)
+	return ui.ColorizePercent(w.state.UsedPercent, bar)
 }
 
 func (w *Widget) Close() error {
