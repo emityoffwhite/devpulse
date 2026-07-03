@@ -6,6 +6,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/emityoffwhite/devpulse/internal/system"
 	"github.com/emityoffwhite/devpulse/internal/widget/widgets/cpu"
+	"github.com/emityoffwhite/devpulse/internal/widget/widgets/ram"
 
 	"github.com/emityoffwhite/devpulse/internal/widget"
 	"github.com/emityoffwhite/devpulse/internal/widget/widgets/clock"
@@ -24,6 +25,7 @@ func New() Model {
 		widgets: []widget.Widget{
 			clock.New(),
 			cpu.New(sys),
+			ram.New(sys),
 		},
 	}
 }

@@ -8,11 +8,11 @@ import (
 )
 
 type Widget struct {
-	sys   system.Metrics
+	sys   system.CPUReader
 	state State
 }
 
-func New(sys system.Metrics) *Widget {
+func New(sys system.CPUReader) *Widget {
 	return &Widget{
 		sys: sys,
 	}
