@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
+	"github.com/emityoffwhite/devpulse/internal/ui"
 )
 
 type Widget struct {
@@ -20,6 +21,10 @@ func New(sys system.MemoryReader) *Widget {
 
 func (w *Widget) ID() string {
 	return "ram"
+}
+
+func (w *Widget) Title() string {
+	return "Memory"
 }
 
 func (w *Widget) Init(ctx context.Context) error {
@@ -39,7 +44,9 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	return fmt.Sprintf("RAM: %.1f%%", w.state.UsedPercent)
+	text := fmt.Sprintf("RAM: %.1f%%", w.state.UsedPercent)
+
+	return ui.ColorizePercent(w.state.UsedPercent, text)
 }
 
 func (w *Widget) Close() error {

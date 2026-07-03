@@ -19,6 +19,10 @@ func (w *Widget) ID() string {
 	return "clock"
 }
 
+func (w *Widget) Title() string {
+	return "Clock"
+}
+
 func (w *Widget) Init(context.Context) error {
 	return nil
 }

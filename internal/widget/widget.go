@@ -4,12 +4,9 @@ import "context"
 
 type Widget interface {
 	ID() string
-
-	Init(ctx context.Context) error
-
-	Update(ctx context.Context) error
-
+	Title() string
 	View() string
-
+	Update(context.Context) error
+	Init(context.Context) error
 	Close() error
 }

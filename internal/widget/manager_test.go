@@ -16,6 +16,10 @@ func (m *mockWidget) ID() string {
 	return m.id
 }
 
+func (m *mockWidget) Title() string {
+	return m.id
+}
+
 func (m *mockWidget) Init(context.Context) error {
 	return nil
 }

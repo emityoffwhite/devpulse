@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
+	"github.com/emityoffwhite/devpulse/internal/ui"
 )
 
 type Widget struct {
@@ -20,6 +21,10 @@ func New(sys system.DiskReader) *Widget {
 
 func (w *Widget) ID() string {
 	return "disk"
+}
+
+func (w *Widget) Title() string {
+	return "Disk"
 }
 
 func (w *Widget) Init(ctx context.Context) error {
@@ -40,7 +45,13 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	return fmt.Sprintf("DISK: %.1f%% (free: %d GB)", w.state.UsedPercent, w.state.Free/1024/1024/1024)
+	text := fmt.Sprintf(
+		"DISK: %.1f%%\nFree: %d GB",
+		w.state.UsedPercent,
+		w.state.Free/1024/1024/1024,
+	)
+
+	return ui.ColorizePercent(w.state.UsedPercent, text)
 }
 
 func (w *Widget) Close() error {

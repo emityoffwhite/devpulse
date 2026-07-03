@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
+	"github.com/emityoffwhite/devpulse/internal/ui"
 )
 
 type Widget struct {
@@ -22,6 +23,10 @@ func (w *Widget) ID() string {
 	return "cpu"
 }
 
+func (w *Widget) Title() string {
+	return "CPU"
+}
+
 func (w *Widget) Init(ctx context.Context) error {
 	return nil
 }
@@ -37,7 +42,9 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	return fmt.Sprintf("CPU: %.1f%%", w.state.Usage)
+	text := fmt.Sprintf("CPU: %.1f%%", w.state.Usage)
+
+	return ui.ColorizePercent(w.state.Usage, text)
 }
 
 func (w *Widget) Close() error {
