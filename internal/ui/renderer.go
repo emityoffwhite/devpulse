@@ -4,6 +4,8 @@ func Title(text string) string {
 	return titleStyle.Render(text)
 }
 
-func Card(content string) string {
-	return cardStyle.Render(content)
+func Card(content string, width int) string {
+	return cardStyle.
+		Width(width).
+		Render(content)
 }

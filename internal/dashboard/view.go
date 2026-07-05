@@ -8,32 +8,61 @@ import (
 )
 
 func (m Model) View() string {
-	var cpu, ram, disk, clock string
 
-	for _, w := range m.widgets {
-		content := ui.Title(w.Title()) + "\n\n" + w.View()
-		card := ui.Card(content)
+	columns := 2
 
-		switch w.ID() {
-		case "cpu":
-			cpu = card
-		case "ram":
-			ram = card
-		case "disk":
-			disk = card
-		case "clock":
-			clock = card
+	if m.width >= 120 {
+		columns = 3
+	} else if m.width > 0 && m.width < 80 {
+		columns = 1
+	}
+
+	cardWidth := 30
+
+	if m.width > 0 {
+		cardWidth = (m.width / columns) - 6
+
+		if cardWidth < 24 {
+			cardWidth = 24
+		}
+
+		if cardWidth > 34 {
+			cardWidth = 34
 		}
 	}
 
-	row1 := lipgloss.JoinHorizontal(lipgloss.Top, cpu, ram)
-	row2 := lipgloss.JoinHorizontal(lipgloss.Top, disk, clock)
+	var cards []string
+
+	for _, w := range m.widgets {
+		content := ui.Title(w.Title()) + "\n\n" + w.View()
+		cards = append(cards, ui.Card(content, cardWidth))
+	}
+
+	if len(cards) == 0 {
+		return "No widgets"
+	}
+
+	var rows []string
+
+	for i := 0; i < len(cards); i += columns {
+		end := i + columns
+		if end > len(cards) {
+			end = len(cards)
+		}
+
+		rows = append(rows,
+			lipgloss.JoinHorizontal(
+				lipgloss.Top,
+				cards[i:end]...,
+			),
+		)
+	}
 
 	return strings.Join([]string{
-		"DevPulse\n",
-		row1,
-		"\n\n",
-		row2,
-		"\n\nPress q to quit",
-	}, "")
+		ui.Title("DevPulse"),
+		"",
+		lipgloss.JoinVertical(lipgloss.Left, rows...),
+		"",
+		"Press q to quit",
+	}, "\n")
 }

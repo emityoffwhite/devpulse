@@ -2,6 +2,7 @@ package cpu
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
 	"github.com/emityoffwhite/devpulse/internal/ui"
@@ -41,9 +42,10 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	bar := ui.ProgressBar(w.state.Usage)
-
-	return ui.ColorizePercent(w.state.Usage, bar)
+	return fmt.Sprintf(
+		"%s\nUsage",
+		ui.ProgressBar(w.state.Usage),
+	)
 }
 
 func (w *Widget) Close() error {

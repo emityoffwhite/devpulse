@@ -11,14 +11,33 @@ func ProgressBar(percent float64) string {
 	if percent < 0 {
 		percent = 0
 	}
+
 	if percent > 100 {
 		percent = 100
 	}
 
 	filled := int((percent / 100) * progressWidth)
 
-	bar := strings.Repeat("█", filled) +
-		strings.Repeat("░", progressWidth-filled)
+	filledBar := strings.Repeat("█", filled)
+	emptyBar := strings.Repeat("░", progressWidth-filled)
 
-	return fmt.Sprintf("%s %.1f%%", bar, percent)
+	var coloredFilled string
+
+	switch {
+	case percent >= 80:
+		coloredFilled = redStyle.Render(filledBar)
+
+	case percent >= 50:
+		coloredFilled = yellowStyle.Render(filledBar)
+
+	default:
+		coloredFilled = greenStyle.Render(filledBar)
+	}
+
+	return fmt.Sprintf(
+		"%s%s %.1f%%",
+		coloredFilled,
+		emptyBar,
+		percent,
+	)
 }

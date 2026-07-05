@@ -7,6 +7,8 @@ import (
 	"github.com/emityoffwhite/devpulse/internal/system"
 	"github.com/emityoffwhite/devpulse/internal/widget/widgets/cpu"
 	"github.com/emityoffwhite/devpulse/internal/widget/widgets/disk"
+	"github.com/emityoffwhite/devpulse/internal/widget/widgets/network"
+	"github.com/emityoffwhite/devpulse/internal/widget/widgets/processes"
 	"github.com/emityoffwhite/devpulse/internal/widget/widgets/ram"
 
 	"github.com/emityoffwhite/devpulse/internal/widget"
@@ -16,7 +18,12 @@ import (
 type tickMsg time.Time
 
 type Model struct {
+	manager *widget.Manager
+
 	widgets []widget.Widget
+
+	width  int
+	height int
 }
 
 func New() Model {
@@ -28,6 +35,8 @@ func New() Model {
 			cpu.New(sys),
 			ram.New(sys),
 			disk.New(sys),
+			network.New(sys),
+			processes.New(sys),
 		},
 	}
 }
@@ -39,5 +48,7 @@ func tick() tea.Cmd {
 }
 
 func (m Model) Init() tea.Cmd {
-	return tick()
+	return tea.Batch(
+		tick(),
+	)
 }

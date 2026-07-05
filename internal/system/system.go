@@ -11,3 +11,11 @@ type MemoryReader interface {
 type DiskReader interface {
 	DiskUsage() (usedPercent float64, total uint64, free uint64, err error)
 }
+
+type NetworkReader interface {
+	NetworkUsage() (uint64, uint64, error)
+}
+
+type ProcessReader interface {
+	TopProcesses(limit int) ([]Process, error)
+}

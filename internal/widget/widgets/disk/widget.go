@@ -45,15 +45,10 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	bar := ui.ProgressBar(w.state.UsedPercent)
-
-	return ui.ColorizePercent(
-		w.state.UsedPercent,
-		fmt.Sprintf(
-			"%s\nFree: %.1f GB",
-			bar,
-			float64(w.state.Free)/1024/1024/1024,
-		),
+	return fmt.Sprintf(
+		"%s\nFree: %.1f GB",
+		ui.ProgressBar(w.state.UsedPercent),
+		float64(w.state.Free)/1024/1024/1024,
 	)
 }
 

@@ -2,6 +2,7 @@ package clock
 
 import (
 	"context"
+	"fmt"
 	"time"
 )
 
@@ -33,7 +34,10 @@ func (w *Widget) Update(ctx context.Context) error {
 }
 
 func (w *Widget) View() string {
-	return w.current
+	return fmt.Sprintf(
+		"%s\nLocal time",
+		time.Now().Format("15:04:05"),
+	)
 }
 
 func (w *Widget) Close() error {

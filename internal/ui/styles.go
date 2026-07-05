@@ -10,8 +10,7 @@ var (
 	cardStyle = lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
 			Padding(1, 2).
-			Width(28).
-			Height(5)
+			Height(7)
 
 	greenStyle = lipgloss.NewStyle().
 			Foreground(lipgloss.Color("#22C55E"))
