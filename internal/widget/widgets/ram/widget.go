@@ -3,6 +3,7 @@ package ram
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
 	"github.com/emityoffwhite/devpulse/internal/ui"
@@ -52,4 +53,8 @@ func (w *Widget) View() string {
 
 func (w *Widget) Close() error {
 	return nil
+}
+
+func (w *Widget) RefreshInterval() time.Duration {
+	return time.Second
 }

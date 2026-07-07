@@ -4,8 +4,10 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/emityoffwhite/devpulse/internal/system"
+	"github.com/emityoffwhite/devpulse/internal/ui"
 )
 
 type Widget struct {
@@ -43,7 +45,7 @@ func (w *Widget) Update(ctx context.Context) error {
 
 func (w *Widget) View() string {
 	if len(w.state.Items) == 0 {
-		return "No data"
+		return "No processes"
 	}
 
 	var lines []string
@@ -51,16 +53,14 @@ func (w *Widget) View() string {
 	for _, p := range w.state.Items {
 		name := shortenName(p.Name)
 
+		percent := ui.ColorizePercent(fmt.Sprintf("%.1f%%", p.CPU), p.CPU)
+
 		lines = append(lines,
-			fmt.Sprintf("%-14s %5.1f%%", name, p.CPU),
+			fmt.Sprintf("%-16s %s", name, percent),
 		)
 	}
 
 	return strings.Join(lines, "\n")
-}
-
-func (w *Widget) Close() error {
-	return nil
 }
 
 func shortenName(name string) string {
@@ -68,25 +68,30 @@ func shortenName(name string) string {
 	case "chrome.exe":
 		return "Chrome"
 
-	case "discord.exe":
-		return "Discord"
-
 	case "goland64.exe":
 		return "GoLand"
 
 	case "Code.exe":
 		return "VS Code"
 
+	case "discord.exe":
+		return "Discord"
+
 	case "explorer.exe":
 		return "Explorer"
-
-	case "System Idle Process":
-		return "Idle"
 	}
 
-	if len(name) > 14 {
-		return name[:11] + "..."
+	if len(name) > 16 {
+		return name[:13] + "..."
 	}
 
 	return name
+}
+
+func (w *Widget) Close() error {
+	return nil
+}
+
+func (w *Widget) RefreshInterval() time.Duration {
+	return 5 * time.Second
 }

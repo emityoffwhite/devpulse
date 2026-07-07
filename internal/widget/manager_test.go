@@ -3,6 +3,7 @@ package widget
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -10,6 +11,10 @@ import (
 
 type mockWidget struct {
 	id string
+}
+
+func (m *mockWidget) RefreshInterval() time.Duration {
+	return time.Second
 }
 
 func (m *mockWidget) ID() string {

@@ -4,15 +4,11 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/emityoffwhite/devpulse/internal/config"
 	"github.com/emityoffwhite/devpulse/internal/system"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/cpu"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/disk"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/network"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/processes"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/ram"
+	"github.com/emityoffwhite/devpulse/internal/widget/widgets/registry"
 
 	"github.com/emityoffwhite/devpulse/internal/widget"
-	"github.com/emityoffwhite/devpulse/internal/widget/widgets/clock"
 )
 
 type tickMsg time.Time
@@ -22,22 +18,29 @@ type Model struct {
 
 	widgets []widget.Widget
 
+	lastUpdate map[string]time.Time
+
 	width  int
 	height int
 }
 
-func New() Model {
+func New(cfg *config.Config) Model {
 	sys := system.New()
 
-	return Model{
-		widgets: []widget.Widget{
-			clock.New(),
-			cpu.New(sys),
-			ram.New(sys),
-			disk.New(sys),
-			network.New(sys),
-			processes.New(sys),
+	reg := registry.New()
+
+	registry.RegisterDefaults(reg)
+
+	widgets := reg.Build(
+		registry.Dependencies{
+			System: sys,
 		},
+		cfg.Widgets,
+	)
+
+	return Model{
+		widgets:    widgets,
+		lastUpdate: make(map[string]time.Time),
 	}
 }
 

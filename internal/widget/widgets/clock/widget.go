@@ -43,3 +43,7 @@ func (w *Widget) View() string {
 func (w *Widget) Close() error {
 	return nil
 }
+
+func (w *Widget) RefreshInterval() time.Duration {
+	return time.Second
+}

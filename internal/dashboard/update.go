@@ -2,6 +2,7 @@ package dashboard
 
 import (
 	"context"
+	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -12,8 +13,15 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case tickMsg:
 
+		now := time.Now()
+
 		for _, w := range m.widgets {
-			_ = w.Update(context.Background())
+			last := m.lastUpdate[w.ID()]
+
+			if now.Sub(last) >= w.RefreshInterval() {
+				_ = w.Update(context.Background())
+				m.lastUpdate[w.ID()] = now
+			}
 		}
 
 		return m, tick()
