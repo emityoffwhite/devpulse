@@ -33,23 +33,27 @@ func (w *Widget) Init(ctx context.Context) error {
 }
 
 func (w *Widget) Update(ctx context.Context) error {
-	used, total, free, err := w.sys.DiskUsage()
+	usage, total, free, err := w.sys.DiskUsage()
 	if err != nil {
 		return err
 	}
 
-	w.state.UsedPercent = used
+	w.state.Usage = usage
 	w.state.Total = total
-	w.state.Free = free
+	w.state.Used = total - free
 
 	return nil
 }
 
 func (w *Widget) View() string {
+	usedGB := float64(w.state.Used) / 1024 / 1024 / 1024
+	totalGB := float64(w.state.Total) / 1024 / 1024 / 1024
+
 	return fmt.Sprintf(
-		"%s\nFree: %.1f GB",
-		ui.ProgressBar(w.state.UsedPercent),
-		float64(w.state.Free)/1024/1024/1024,
+		"%s\nUsed: %.1f / %.1f GB",
+		ui.ProgressBar(w.state.Usage),
+		usedGB,
+		totalGB,
 	)
 }
 

@@ -1,6 +1,7 @@
 package ram
 
 type State struct {
-	UsedPercent float64
-	Total       float64
+	Usage float64
+	Used  float64
+	Total float64
 }

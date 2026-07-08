@@ -35,13 +35,13 @@ func (g *GopsutilMetrics) CPUUsage() (float64, error) {
 	return values[0], nil
 }
 
-func (g *GopsutilMetrics) MemoryUsage() (float64, float64, error) {
+func (g *GopsutilMetrics) MemoryUsage() (float64, uint64, uint64, error) {
 	v, err := mem.VirtualMemory()
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, 0, err
 	}
 
-	return v.UsedPercent, float64(v.Total), nil
+	return v.UsedPercent, v.Used, v.Total, nil
 }
 
 func (g *GopsutilMetrics) DiskUsage() (float64, uint64, uint64, error) {

@@ -13,8 +13,11 @@ func (f fakeMetrics) CPUUsage() (float64, error) {
 	return 0, nil
 }
 
-func (f fakeMetrics) MemoryUsage() (float64, float64, error) {
-	return 60.5, 8000, nil
+func (fakeMetrics) MemoryUsage() (float64, uint64, uint64, error) {
+	return 42,
+		8 * 1024 * 1024 * 1024,
+		16 * 1024 * 1024 * 1024,
+		nil
 }
 
 func TestRAMUpdate(t *testing.T) {
@@ -23,12 +26,12 @@ func TestRAMUpdate(t *testing.T) {
 	err := w.Update(context.Background())
 
 	assert.NoError(t, err)
-	assert.Equal(t, 60.5, w.state.UsedPercent)
+	assert.Equal(t, 42.0, w.state.Usage)
 }
 
 func TestRAMView(t *testing.T) {
 	w := New(fakeMetrics{})
-	w.state.UsedPercent = 42.3
+	w.state.Usage = 42.3
 
 	view := w.View()
 

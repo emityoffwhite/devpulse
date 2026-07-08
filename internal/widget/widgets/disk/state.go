@@ -1,7 +1,7 @@
 package disk
 
 type State struct {
-	UsedPercent float64
-	Total       uint64
-	Free        uint64
+	Usage float64
+	Used  uint64
+	Total uint64
 }

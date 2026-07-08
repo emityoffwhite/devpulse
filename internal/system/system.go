@@ -5,7 +5,7 @@ type CPUReader interface {
 }
 
 type MemoryReader interface {
-	MemoryUsage() (float64, float64, error)
+	MemoryUsage() (usedPercent float64, used uint64, total uint64, err error)
 }
 
 type DiskReader interface {

@@ -63,6 +63,11 @@ func (m Model) View() string {
 		"",
 		lipgloss.JoinVertical(lipgloss.Left, rows...),
 		"",
-		"Press q to quit",
+		ui.StatusBar(
+			m.width,
+			"v0.2",
+			len(m.widgets),
+			m.lastTick.Format("15:04:05"),
+		),
 	}, "\n")
 }

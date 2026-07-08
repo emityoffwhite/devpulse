@@ -21,6 +21,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if now.Sub(last) >= w.RefreshInterval() {
 				_ = w.Update(context.Background())
 				m.lastUpdate[w.ID()] = now
+				m.lastTick = time.Time(msg)
 			}
 		}
 
@@ -38,6 +39,15 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "q", "ctrl+c":
 
 			return m, tea.Quit
+		case "r":
+
+			for _, w := range m.widgets {
+				_ = w.Update(context.Background())
+			}
+
+			m.lastTick = time.Now()
+
+			return m, nil
 		}
 	}
 

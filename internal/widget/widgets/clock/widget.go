@@ -8,6 +8,7 @@ import (
 
 type Widget struct {
 	current string
+	date    string
 }
 
 func New() *Widget {
@@ -29,14 +30,19 @@ func (w *Widget) Init(context.Context) error {
 }
 
 func (w *Widget) Update(ctx context.Context) error {
-	w.current = time.Now().Format("15:04:05")
+	now := time.Now()
+
+	w.current = now.Format("15:04:05")
+	w.date = now.Format("02 Jan 2006")
+
 	return nil
 }
 
 func (w *Widget) View() string {
 	return fmt.Sprintf(
-		"%s\nLocal time",
-		time.Now().Format("15:04:05"),
+		"%s\n%s",
+		w.current,
+		w.date,
 	)
 }
 

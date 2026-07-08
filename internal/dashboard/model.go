@@ -20,6 +20,8 @@ type Model struct {
 
 	lastUpdate map[string]time.Time
 
+	lastTick time.Time
+
 	width  int
 	height int
 }

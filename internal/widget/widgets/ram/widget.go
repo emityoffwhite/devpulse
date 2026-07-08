@@ -33,21 +33,27 @@ func (w *Widget) Init(ctx context.Context) error {
 }
 
 func (w *Widget) Update(ctx context.Context) error {
-	used, total, err := w.sys.MemoryUsage()
+	usage, used, total, err := w.sys.MemoryUsage()
 	if err != nil {
 		return err
 	}
 
-	w.state.UsedPercent = used
-	w.state.Total = total
-
+	w.state.Usage = usage
+	w.state.Used = float64(used)
+	w.state.Total = float64(total)
+	
 	return nil
 }
 
 func (w *Widget) View() string {
+	usedGB := w.state.Used / 1024 / 1024 / 1024
+	totalGB := w.state.Total / 1024 / 1024 / 1024
+
 	return fmt.Sprintf(
-		"%s\nUsage",
-		ui.ProgressBar(w.state.UsedPercent),
+		"%s\nUsed: %.1f / %.1f GB",
+		ui.ProgressBar(w.state.Usage),
+		usedGB,
+		totalGB,
 	)
 }
 

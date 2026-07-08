@@ -39,6 +39,7 @@ func (w *Widget) Update(ctx context.Context) error {
 	}
 
 	w.state.Usage = usage
+
 	return nil
 }
 
